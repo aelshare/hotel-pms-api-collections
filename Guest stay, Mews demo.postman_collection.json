@@ -1,0 +1,337 @@
+{
+  "info": {
+    "_postman_id": "4438f3c4-a35f-4f3e-bafe-ffbc9c345cc4",
+    "name": "Guest stay, Mews demo",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60121366",
+    "_collection_link": "https://go.postman.co/collection/60121366-4438f3c4-a35f-4f3e-bafe-ffbc9c345cc4?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "1. Hotel settings",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"ClientToken\": \"{{clientToken}}\",\n  \"AccessToken\": \"{{accessToken}}\",\n  \"Client\": \"Ahmed Learning 1.0\"\n  }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/configuration/get",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "configuration",
+            "get"
+          ]
+        },
+        "description": "> \n\n**Desk step:** on your first shift at a new hotel, finding out which country it's in, what time it is there and what currency it uses.  \n**I'm asking the PMS:** what time zone and currency does this hotel use?  \n**I need it because:** every date I send later must line up with the hotel's local midnight, and every charge must be in its currency."
+      },
+      "response": []
+    },
+    {
+      "name": "2. Find the rooms service",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n\"ClientToken\": \"{{clientToken}}\",\n\"AccessToken\": \"{{accessToken}}\",\n\"Client\": \"Ahmed Learning 1.0\",\n\"Limitation\": {\"Count\": 1000}\n\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/services/getAll",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "services",
+            "getAll"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "3. Room types",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n\"ClientToken\": \"{{clientToken}}\",\n\"AccessToken\": \"{{accessToken}}\",\n\"Client\": \"Ahmed Learning 1.0\",\n\"ServiceIds\": [\"{{serviceId}}\"],\n\"Limitation\": {\"Count\": 10}\n\n\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/resourceCategories/getAll",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "resourceCategories",
+            "getAll"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "4. Suite availability",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n\"ClientToken\": \"{{clientToken}}\",\n\"AccessToken\": \"{{accessToken}}\",\n\"Client\": \"Ahmed Learning 1.0\",\n\"ServiceId\": \"{{serviceId}}\",\n\"FirstTimeUnitStartUtc\": \"2026-12-04T23:00:00Z\",\n\"LastTimeUnitStartUtc\": \"2026-12-06T23:00:00Z\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/services/getAvailability",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "services",
+            "getAvailability"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "5. Rates",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"ClientToken\": \"{{clientToken}}\",\n\"AccessToken\": \"{{accessToken}}\",\n\"Client\": \"Ahmed Learning 1.0\",\n\"ServiceIds\": [\"{{serviceId}}\"],\n\"Limitation\": {\"Count\": 100}\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/rates/getAll",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "rates",
+            "getAll"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "6. Create guest",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n\"ClientToken\": \"{{clientToken}}\",\n\"AccessToken\": \"{{accessToken}}\",\n\"Client\": \"Ahmed Learning 1.0\",\n\"LastName\": \"Haddad\",\n\"OverwriteExisting\": false\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/customers/add",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "customers",
+            "add"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "7. Guest types",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"ClientToken\": \"{{clientToken}}\",\n\"AccessToken\": \"{{accessToken}}\",\n\"Client\": \"Ahmed Learning 1.0\",\n\"Limitation\": {\"Count\": 10}\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/ageCategories/getAll",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "ageCategories",
+            "getAll"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "8. Book Omar",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"ClientToken\": \"{{clientToken}}\",\n  \"AccessToken\": \"{{accessToken}}\",\n  \"Client\": \"Ahmed Learning 1.0\",\n  \"ServiceId\": \"{{serviceId}}\",\n  \"Reservations\": [\n    {\n      \"CustomerId\": \"{{customerId}}\",\n      \"RequestedCategoryId\": \"{{suiteId}}\",\n      \"RateId\": \"{{rateId}}\",\n      \"StartUtc\": \"2026-12-05T13:00:00Z\",\n      \"EndUtc\": \"2026-12-08T11:00:00Z\",\n      \"PersonCounts\": [\n        { \"AgeCategoryId\": \"{{adultCategoryId}}\", \"Count\": 2 }\n      ]\n    }\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/reservations/add",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "reservations",
+            "add"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "9. Recent bookings",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"ClientToken\": \"{{clientToken}}\",\n  \"AccessToken\": \"{{accessToken}}\",\n  \"Client\": \"Ahmed Learning 1.0\",\n  \"ServiceIds\": [\"{{serviceId}}\"],\n  \"CreatedUtc\": {\n    \"StartUtc\": \"2026-11-03T00:00:00Z\",\n    \"EndUtc\": \"2026-12-03T00:00:00Z\"\n  },\n  \"States\": [\"Confirmed\"],\n  \"Limitation\": { \"Count\": 100 }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/reservations/getAll/2023-06-06",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "reservations",
+            "getAll",
+            "2023-06-06"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "10a. Tax codes",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"ClientToken\": \"{{clientToken}}\",\n  \"AccessToken\": \"{{accessToken}}\",\n  \"Client\": \"Ahmed Learning 1.0\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/taxations/getAll",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "taxations",
+            "getAll"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "10b. Post champagne (fails: Invalid ServiceId)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "\n    {\n  \"ClientToken\": \"{{clientToken}}\",\n  \"AccessToken\": \"{{accessToken}}\",\n  \"Client\": \"Ahmed Learning 1.0\",\n  \"ServiceId\": \"{{fnbServiceId}}\",\n  \"AccountId\": \"{{customerId}}\",\n  \"LinkedReservationId\": \"004be241-611a-4354-9eee-b5150048e92e\",\n  \"Items\": [\n    {\n      \"Name\": \"Champagne\",\n      \"UnitCount\": 1,\n      \"UnitAmount\": {\n        \"Currency\": \"GBP\",\n        \"GrossValue\": 95,\n        \"TaxCodes\": [\"UK-2022-20%\"]\n      }\n    }\n  ]\n}\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/orders/add",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "orders",
+            "add"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "10c. Order items",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"ClientToken\": \"{{clientToken}}\",\n  \"AccessToken\": \"{{accessToken}}\",\n  \"Client\": \"Ahmed Learning 1.0\",\n  \"CreatedUtc\": {\n    \"StartUtc\": \"2026-11-03T00:00:00Z\",\n    \"EndUtc\": \"2026-12-03T00:00:00Z\"\n  },\n  \"Limitation\": { \"Count\": 100 }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/orderItems/getAll",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "orderItems",
+            "getAll"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
