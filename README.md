@@ -33,6 +33,9 @@ The dates are set for December 2026; change them to future dates. The demo is sh
 
 No tokens or credentials are stored in this repo.
 
+## Data migration test
+Mapping guest profiles from an old PMS export into Mews, with verification: [data-migration-mapping.md](data-migration-mapping.md)
+
 ## Coming next
 
 An Apaleo collection: offers, booking, check-in, OAuth tokens and webhooks.
