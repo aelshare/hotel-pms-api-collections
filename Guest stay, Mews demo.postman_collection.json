@@ -332,6 +332,60 @@
         }
       },
       "response": []
+    },
+    {
+      "name": "Migration test – James",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n\"ClientToken\": \"{{clientToken}}\",\n\"AccessToken\": \"{{accessToken}}\",\n\"Client\": \"Ahmed Learning 1.0\",\n\"OverwriteExisting\": false,\n  \"LastName\": \"O'Brien\",\n  \"FirstName\": \"James\",\n  \"Title\": \"Mister\",\n  \"NationalityCode\": \"IE\",\n  \"PreferredLanguageCode\": \"en-IE\",\n  \"BirthDate\": \"1975-11-02\",\n  \"Email\": \"james.obrien.ahmed@example.com\",\n  \"Phone\": \"+353855550142\",\n  \"Address\": {\n    \"Line1\": \"4 Harbour Road\",\n    \"City\": \"Cork\",\n    \"PostalCode\": \"T12 X5R2\",\n    \"CountryCode\": \"IE\"\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/customers/add",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "customers",
+            "add"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Migration check – James",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n\"ClientToken\": \"{{clientToken}}\",\n\"AccessToken\": \"{{accessToken}}\",\n\"Client\": \"Ahmed Learning 1.0\",\n\"Extent\": { \"Customers\": true, \"Addresses\": true },\n\"Emails\": [\"james.obrien.ahmed@example.com\"],\n\"Limitation\": { \"Count\": 10 }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/customers/getAll",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "customers",
+            "getAll"
+          ]
+        }
+      },
+      "response": []
     }
   ]
 }
