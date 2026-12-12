@@ -36,6 +36,9 @@ No tokens or credentials are stored in this repo.
 ## Data migration test
 Mapping guest profiles from an old PMS export into Mews, with verification: [data-migration-mapping.md](data-migration-mapping.md)
 
+## Tomorrow's arrivals script (Python, Mews demo)
+A short script that prints tomorrow's arrivals from the Mews demo: reservation number, guest name and room category. It makes three API calls, each passing the next the Ids it needs: reservations, then guest names, then room categories. Written with Claude Code and reviewed by me. The tokens are read from environment variables and never stored in the file. Known limit: "tomorrow" is counted in UTC, while the demo hotel is in Budapest (UTC+1).
+
 ## Coming next
 
 An Apaleo collection: offers, booking, check-in, OAuth tokens and webhooks.
